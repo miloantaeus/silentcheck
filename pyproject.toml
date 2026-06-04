@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "silentcheck"
+version = "0.1.0"
+description = "Runtime guardrail library that catches silent SUCCESS — agents that return 200/done/ok while the result is wrong, stale, mis-routed, or swallowed."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Milo Antaeus" }]
+keywords = ["ai", "agents", "llm", "reliability", "guardrail", "observability", "silent-failure"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Software Development :: Quality Assurance",
+]
+# Core is stdlib-only by design (DESIGN.md §6). No runtime dependencies.
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.urls]
+Homepage = "https://www.miloantaeus.com"
+Source = "https://github.com/miloantaeus/silentcheck"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
