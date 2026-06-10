@@ -5,32 +5,56 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "silentcheck"
 version = "0.1.0"
-description = "Runtime guardrail library that catches silent SUCCESS — agents that return 200/done/ok while the result is wrong, stale, mis-routed, or swallowed."
+description = "Runtime guardrail that catches silent SUCCESS in AI agents — steps that return 200/done/ok while the result is wrong, stale, mis-routed, or swallowed."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "Milo Antaeus" }]
-keywords = ["ai", "agents", "llm", "reliability", "guardrail", "observability", "silent-failure"]
+maintainers = [{ name = "Milo Antaeus" }]
+keywords = [
+    "ai",
+    "agents",
+    "llm",
+    "agent-reliability",
+    "guardrail",
+    "observability",
+    "silent-failure",
+    "monitoring",
+    "testing",
+]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3 :: Only",
     "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
+    "Topic :: System :: Monitoring",
+    "Typing :: Typed",
 ]
 # Core is stdlib-only by design (DESIGN.md §6). No runtime dependencies.
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest>=7.0"]
+dev = ["pytest>=7.0", "build>=1.0", "twine>=5.0"]
 
 [project.urls]
-Homepage = "https://www.miloantaeus.com"
-Source = "https://github.com/miloantaeus/silentcheck"
+Homepage = "https://github.com/miloantaeus/silentcheck"
+Repository = "https://github.com/miloantaeus/silentcheck"
+Issues = "https://github.com/miloantaeus/silentcheck/issues"
+Changelog = "https://github.com/miloantaeus/silentcheck/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+# Ship the PEP 561 marker so downstream type-checkers see silentcheck as typed.
+silentcheck = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

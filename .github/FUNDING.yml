@@ -1,0 +1,11 @@
+# GitHub Sponsors / funding links for silentcheck.
+# GitHub renders a "Sponsor" button from this file when the accounts below exist.
+# NOTE: the github_user handle must have GitHub Sponsors enabled for the button
+# to appear; until then this file is harmless (GitHub just skips unknown/disabled
+# entries). See SPONSORS.md for the human-readable note.
+
+github: [miloantaeus]
+# Other platforms are intentionally left blank for v1. Uncomment + fill when set up:
+# ko_fi: # username
+# buy_me_a_coffee: # username
+# custom: ["https://github.com/miloantaeus/silentcheck"]
